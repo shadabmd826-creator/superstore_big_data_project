@@ -64,6 +64,12 @@ Databricks AI/BI dashboard with **filters** (year, region, category, sub-categor
 3. Discounts above 20% turn profit into losses
 4. Central gives the highest discounts
 
+### 4.6 Bonus – Machine learning: predicting loss-making sales – [`03_ml_loss_prediction.ipynb`](03_ml_loss_prediction.ipynb)
+- **Model:** decision tree classifier (PySpark MLlib, max depth 4), 80/20 train/test split.
+- **Target:** `is_loss`. **Inputs:** discount, quantity, sales, category, sub-category, region, segment, ship mode. Profit and profit margin were **excluded to avoid data leakage**.
+- **Results on unseen data:** accuracy **94.5%** (baseline 80.1%), AUC **0.93**; catches **83%** of loss-making sales, and 89% of its warnings are correct.
+- **Feature importance:** discount **0.91**, sub-category 0.08; region 0 → Central's losses come from its higher discounts.
+
 ## 5. Conclusions & recommendations
 1. The business is **healthy and growing** (sales +51%, profit +89%).
 2. **Discounts above 20% destroy profit.** → Cap standard discounts at 20%.
@@ -79,6 +85,7 @@ Databricks AI/BI dashboard with **filters** (year, region, category, sub-categor
 | `02_explore_superstore.ipynb` | PySpark exploration, correlation, charts |
 | `Analysis_queries.sql` | 4 SQL analysis queries with findings |
 | `Dashboard.pdf` | export of the published Databricks dashboard |
+| `03_ml_loss_prediction.ipynb` | bonus: decision tree predicting loss-making sales |
 
 ## 7. How to reproduce
 1. Download the Kaggle CSV and upload it in Databricks (Add data) as `workspace.superstore_project.bronze_superstore`.
